@@ -1,0 +1,96 @@
+{
+  "name": "framewise",
+  "version": "1.0.0",
+  "description": "AI Wedding Photo Curator — runs entirely on your device",
+  "main": "electron/main.js",
+  "author": "Dheeraj Kistagari",
+  "license": "MIT",
+  "scripts": {
+    "start":     "electron .",
+    "dev":       "NODE_ENV=development electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:all": "electron-builder --win --mac",
+    "pack":      "electron-builder --dir"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron":         "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId":       "com.framewise.app",
+    "productName": "FrameWise",
+    "copyright":   "© 2026 Dheeraj Kistagari",
+    "icon":        "assets/icon",
+
+    "files": [
+      "electron/**/*",
+      "assets/**/*"
+    ],
+
+    "extraResources": [
+      {
+        "from": "engine/dist/framewise_engine",
+        "to":   "engine/framewise_engine",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "engine/static",
+        "to":   "engine/static"
+      }
+    ],
+
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico",
+      "extraResources": [
+        {
+          "from": "engine/dist/framewise_engine.exe",
+          "to":   "engine/framewise_engine.exe"
+        }
+      ]
+    },
+
+    "nsis": {
+      "oneClick":           false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon":      "assets/icon.ico",
+      "uninstallerIcon":    "assets/icon.ico",
+      "installerHeaderIcon":"assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName":       "FrameWise"
+    },
+
+    "mac": {
+      "target": [
+        { "target": "dmg",  "arch": ["x64", "arm64"] }
+      ],
+      "icon":     "assets/icon.icns",
+      "category": "public.app-category.photography",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements":          "assets/entitlements.mac.plist",
+      "entitlementsInherit":   "assets/entitlements.mac.plist"
+    },
+
+    "dmg": {
+      "contents": [
+        { "x": 130, "y": 220 },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ],
+      "window": { "width": 540, "height": 380 }
+    },
+
+    "publish": {
+      "provider": "github",
+      "owner":    "dheerajkd9",
+      "repo":     "FrameWise.AI"
+    }
+  }
+}
